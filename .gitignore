@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+logs/
+outputs/
+wandb/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+/assets/
+/deploy/policy/
+MUJOCO_LOG.TXT
+*.so

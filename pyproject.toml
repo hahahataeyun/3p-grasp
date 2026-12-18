@@ -1,0 +1,52 @@
+[project]
+name = "tpg"
+version = "0.1.0"
+description = "Three-point-interface grasping (arXiv 2609.24896) on xArm6 + Wuji Hand 1"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "mjlab==1.6.0",
+    "torch>=2.7.0",
+    "numpy",
+    "scipy>=1.14.0",
+    "trimesh>=4.0.0",
+    "rtree",
+    "coacd",
+    "pin>=3.0",
+    "coal",
+    "osqp>=1.0",
+    "yourdfpy",
+    "matplotlib",
+    "onnx",
+    "embreex>=4.4.0.post1",
+    "fast-simplification>=0.2.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.8.18,<0.9.0"]
+build-backend = "uv_build"
+
+[tool.uv]
+# mjviser>=0.0.15 depends on mujoco-core 4.x, which overwrites files of mujoco 3.11
+# and breaks `import mujoco`. Pin to the versions the working wuji-mjlab env uses.
+constraint-dependencies = ["mjviser==0.0.14", "warp-lang==1.17.0", "mujoco==3.11.0", "mujoco-warp==3.11.0"]
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu128", marker = "sys_platform != 'darwin'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[dependency-groups]
+dev = ["pytest>=8.0.0", "ruff>=0.14.14"]
+
+[tool.ruff]
+indent-width = 2
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B"]
+
+[project.entry-points."mjlab.tasks"]
+tpg = "tpg"
